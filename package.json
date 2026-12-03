@@ -1,12 +1,12 @@
 {
   "name": "lottery-public-verifier",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
     "example": "node example.mjs",
-    "test": "node --test packages/draw-core/index.test.js",
+    "test": "node --test packages/draw-core/index.test.js scripts/verify-manifest.test.mjs",
     "verify:manifest": "node scripts/verify-manifest.mjs"
   },
   "dependencies": { "@noble/hashes": "1.8.0", "drand-client": "1.4.2", "viem": "2.58.8" }

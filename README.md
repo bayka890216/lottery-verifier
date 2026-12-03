@@ -1,4 +1,4 @@
-# Lottery verifier 1.0.0 — LOTTERY_DRAW_V1
+# Lottery verifier 1.1.0 — LOTTERY_DRAW_V1
 
 Manifest болон Base түгжээнд ажилладаг алгоритмын `lottery-draw-v1.mjs` файлын хувилбар ба SHA-256 заавал байна. CLI яг энэ файлын байтыг шалгаж, Base commitment таарвал `algorithmFileVerified: true` гаргана. Алгоритмын хэшгүй эсвэл хуучин Markdown хэштэй manifest-ийг энэ verifier хүлээж авахгүй. Татсан .mjs файлыг Node.js дээр import хийж шууд `draw(input)` дуудаж болно; азтан бодох код өөр npm dependency шаарддаггүй.
 
@@ -10,10 +10,24 @@ Manifest болон Base түгжээнд ажилладаг алгоритмы�
 npm ci --ignore-scripts
 npm run example
 npm test
-npm run verify:manifest -- ./manifest.json --lottery <зарласан-сугалааны-ID>
+npm run verify:manifest -- ./manifest.json --lottery ANNOUNCED_LOTTERY_ID
 ```
 
 Эхний команд хамаарлуудаа суулгана. Дараа нь жишээ, тест интернэтгүй ажиллана. example.json дахь round 42 ба ab… утга нь синтетик жишээ, жинхэнэ drand нотолгоо биш. Хүлээгдэх азтан: Grand → B-2, Small → C-3, A-1. Бодит manifest шалгах сүүлийн команд Base болон drand-д холбогдоно; файлын оронд R2 manifest-ийн бүтэн HTTPS холбоос өгч болно.
+
+Бодит manifest шалгахад `--lottery` заавал оруулна. Manifest дотроос ID хуулж авахын оронд зохион байгуулагчийн зарласан `/verify/<id>` холбоосын ID-г ашиглана. Дахин товлосон бол `--lottery`-д шинэ ID, `--original`-д анхны ID-г өгнө.
+
+CLI зөвхөн Base дээр эцэслэсэн `PUBLISHED` төлөвт албан ёсны ялагчдыг харуулна. `CALCULATED`, `PUBLISHED_PENDING_FINALITY` болон `MISMATCH_PENDING_FINALITY` төлөвт ялагчийн оронд төлөв, тооцоолсон үр дүнгийн хэш гарна.
+
+Анхны түгжээ, round таарсан ч Base-ийн **эцэслэсэн** үр дүнгийн хэш зөрвөл CLI `FINALIZED_RESULT_MISMATCH`, тооцоолсон болон бүртгэсэн хоёр хэш, exit code 1 гаргана. Зөвхөн тусгай шалгалтаар дахин бодсон ялагчдыг харах бол:
+
+```sh
+npm run verify:manifest -- ./manifest.json --lottery ANNOUNCED_LOTTERY_ID --incident-review
+```
+
+`recomputedWinners` нь шалгалтын тайлан болохоос Base-д баталгаажсан дүн биш. Түгжээ эсвэл round өөрөө зөрсөн бол энэ горим ч ялагч харуулахгүй. Дахин сугалахгүй.
+
+R2 холбоос байхад manifest-ээ татаж хадгалаарай. Локал хуулбараар R2 болон платформын API ашиглахгүй шалгаж болно; бодит тохиролд Base болон drand-д холбогдох шаардлагатай.
 
 ## Өөрөө хэрэгжүүлэх дүрэм
 
